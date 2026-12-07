@@ -1,0 +1,28 @@
+{
+  "layout_version": 1,
+  "bootloader": {
+    "version": 1,
+    "url": "bootloader.bin",
+    "sha256": "8ca5bf102c90ec884b765c804fd2411ac6fd395fedf610ef041ac292d6984884",
+    "offset": 8192
+  },
+  "partition_table": {
+    "version": 1,
+    "url": "partition-table.bin",
+    "sha256": "66e147edbeb22e9a217fd7e26e5ab212303f22a35ad43815a03c9c79dcd3583d",
+    "offset": 65536
+  },
+  "programs": [
+    {
+      "id": "desk_radar",
+      "name": "Desk Flight Radar",
+      "description": "Live aircraft radar for the round knob display. Range, theme, and Wi-Fi stay in NVS.",
+      "version": "1.3.0",
+      "app_bin_url": "desk_radar.bin",
+      "sha256": "6537379e68d26d1493d381e2b60c9096613f14572b30f668e6760f5da84dbfbf",
+      "offset": 131072,
+      "min_bootloader": 1,
+      "min_partition": 1
+    }
+  ]
+}

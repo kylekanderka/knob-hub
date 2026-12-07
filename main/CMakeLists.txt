@@ -1,0 +1,31 @@
+idf_component_register(
+    SRCS
+        "app_main.c"
+        "radar_geo.c"
+        "adsb_parse.c"
+        "radar_config.c"
+        "radar_model.c"
+        "knob_input.c"
+        "radar_wifi.c"
+        "captive_portal.c"
+        "adsb_client.c"
+        "radar_plot.c"
+        "radar_ui.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        knob_board
+        knob_hub
+        knob_wireless
+        esp_wifi
+        esp_event
+        esp_netif
+        lwip
+        nvs_flash
+        esp_http_client
+        esp_http_server
+        esp-tls
+        mbedtls
+        esp_timer
+        esp_driver_gpio
+        esp_board_manager
+)
