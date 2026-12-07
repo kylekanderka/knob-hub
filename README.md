@@ -65,11 +65,13 @@ esptool.exe --chip esp32p4 --port COM5 --baud 921600 write-flash --flash-mode di
 
 `release/radar_merged.bin` written at `0x0` pads `0xFF` through the NVS sector and erases saved settings. Use the four-file command above.
 
-After that, `hub/KnobHub.exe` (a single Windows program; Python is bundled) finds the board, reads the `KNOBAPP id=desk_radar ver=1.3.0 layout=1` line, and installs updates from:
+Knob Hub 1.1 is `KnobHub.exe` on the latest release. It is one Windows program. Serial, downloads, and esptool run on background workers with timeouts, so the window stays usable when the board is missing or the network is down. Press Retry after plugging the board in or coming back online. Logs, including a stack dump if the window stops pumping for more than 5 seconds, go to `%LOCALAPPDATA%\KnobHub\logs\knobhub.log`.
+
+The hub reads `KNOBAPP id=desk_radar ver=1.3.0 layout=1` and installs from:
 
 `https://github.com/kylekanderka/knob-hub/releases/latest/download/manifest.json`
 
-Load file in the hub opens a manifest that sits next to its `.bin` files, for a local folder. Install writes the other OTA slot, or the bootloader and partition table only when `min_bootloader` / `min_partition` is newer than the layout the board reports. Restore factory writes a full image you pick, at address 0, and will erase NVS if that image covers `0x11000`.
+That manifest still lists desk_radar 1.3.0. Load file opens a manifest that sits next to its `.bin` files. Install writes the other OTA slot, or the bootloader and partition table only when `min_bootloader` / `min_partition` is newer than the layout the board reports. Restore factory writes a full image you pick, at address 0, and will erase NVS if that image covers `0x11000`.
 
 On the radar, long-press Settings, then Updates. Daily check is off until the setup page or the Auto-check row turns it on. The manifest URL can be changed on the setup page. Home Wi-Fi passwords and coordinates are stored only in NVS and are not in this repo.
 

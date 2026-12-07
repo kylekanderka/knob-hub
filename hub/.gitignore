@@ -1,2 +1,6 @@
-runtime.zip
+__pycache__/
+.pytest_cache/
+build/
+dist/
+*.spec
 KnobHub.exe

@@ -1,0 +1,36 @@
+name: Knob Hub exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "cursor/**"]
+    paths:
+      - "hub/**"
+      - ".github/workflows/knobhub.yml"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        working-directory: hub
+        run: python -m pip install -r requirements.txt pyinstaller
+      - name: Build KnobHub.exe
+        working-directory: hub
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name KnobHub
+          --icon icon.ico
+          --version-file version_info.txt
+          --paths .
+          --collect-all esptool
+          --hidden-import serial.tools.list_ports
+          knobhub/__main__.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KnobHub
+          path: hub/dist/KnobHub.exe
