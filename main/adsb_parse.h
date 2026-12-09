@@ -1,5 +1,7 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Kyle Kanderka
+ *
+ * SPDX-License-Identifier: MIT
  *
  * Shared aircraft fields from adsb.fi and adsb.lol (`ac` array, readsb names).
  */

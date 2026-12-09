@@ -2,6 +2,8 @@
  * SPDX-FileCopyrightText: 2026 Waveshare
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified by Kyle Kanderka, 2026: public header for the trimmed board init.
  */
 
 #pragma once

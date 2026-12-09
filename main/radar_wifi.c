@@ -1,5 +1,7 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Kyle Kanderka
+ *
+ * SPDX-License-Identifier: MIT
  *
  * STA for the home network, and a separate SoftAP when the captive portal is up.
  * AP and STA are not run together: the ESP32 coprocessor path is happier that way.

@@ -2,6 +2,9 @@
  * SPDX-FileCopyrightText: 2024 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified by Kyle Kanderka, 2026: send the BSSID before authentication
+ * so ESP-IDF v6 still joins the access point.
  */
 #include <string.h>
 

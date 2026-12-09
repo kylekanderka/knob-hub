@@ -2,6 +2,9 @@
  * SPDX-FileCopyrightText: 2026 Waveshare
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified by Kyle Kanderka, 2026: kept the display, touch, and knob
+ * bring-up from the Waveshare ESP32-P4-Knob-Touch-AMOLED-1.75 examples.
  */
 
 #include <string.h>

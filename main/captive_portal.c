@@ -1,5 +1,7 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Kyle Kanderka
+ *
+ * SPDX-License-Identifier: MIT
  *
  * SoftAP setup page plus a DNS responder so phones treat the AP as a captive portal.
  * The user's Wi-Fi password is never written into the page.

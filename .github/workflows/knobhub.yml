@@ -27,6 +27,10 @@ jobs:
           --icon icon.ico
           --version-file version_info.txt
           --paths .
+          --add-data "..\LICENSE;."
+          --add-data "..\NOTICE;."
+          --add-data "..\THIRD_PARTY_NOTICES.md;."
+          --add-data "..\licenses;licenses"
           --collect-all esptool
           --hidden-import serial.tools.list_ports
           knobhub/__main__.py

@@ -1,5 +1,7 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Kyle Kanderka
+ *
+ * SPDX-License-Identifier: MIT
  *
  * Shared by every Knob Hub program: identity banner, hub NVS (manifest URL
  * and the daily-check switch), and the HTTPS update client.

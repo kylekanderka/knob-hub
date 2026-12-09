@@ -75,6 +75,14 @@ That manifest still lists desk_radar 1.3.0. Load file opens a manifest that sits
 
 On the radar, long-press Settings, then Updates. Daily check is off until the setup page or the Auto-check row turns it on. The manifest URL can be changed on the setup page. Home Wi-Fi passwords and coordinates are stored only in NVS and are not in this repo.
 
+## License
+
+Kyle Kanderka's desk_radar firmware and Knob Hub code are MIT, copyright 2026. See `LICENSE`.
+
+Waveshare and Espressif code that was copied into this repo stays Apache-2.0. Those copyright headers are still in the files. `NOTICE` and `THIRD_PARTY_NOTICES.md` list every third-party piece that is actually linked or bundled, with the full license texts in `licenses/`.
+
+adsb.fi open data is personal and non-commercial. Do not sell or rent that data or that service. adsb.lol's API and public data are under the Open Database License (ODbL) 1.0; the About screen names adsb.lol and the ODbL when that source is selected. KnobHub.exe also includes esptool (GPL-2.0-or-later) and Qt via PySide6 (LGPL-3.0). You may charge for a copy. Recipients still get the rights in those licenses, including the source in this repository.
+
 ## Flash
 
 Use the USB-C plug orientation that connects the CH343P (the other orientation is the ESP32-P4 USB 2.0 port and will not flash). If the chip does not enter download mode, hold BOOT, tap reset or re-plug USB, and release BOOT.

@@ -1,5 +1,7 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Kyle Kanderka
+ *
+ * SPDX-License-Identifier: MIT
  *
  * Two independent direction switches, not a quadrature encoder.
  * The pin numbers come from the Waveshare board definition. A falling edge

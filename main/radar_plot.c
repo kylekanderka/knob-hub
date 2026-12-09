@@ -1,5 +1,7 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Kyle Kanderka
+ *
+ * SPDX-License-Identifier: MIT
  *
  * Radar face for the 466x466 round panel.
  * Screen centre is (233, 233). The clip is centred at local (228, 228).

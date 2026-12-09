@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 import threading
 import time
 from pathlib import Path
@@ -239,10 +240,13 @@ class MainWindow(QMainWindow):
         self.version_pill.setObjectName("badge")
         self.theme_btn = QPushButton("Light")
         self.theme_btn.clicked.connect(self.toggle_theme)
+        license_btn = QPushButton("License")
+        license_btn.clicked.connect(self.show_license)
         row.addWidget(self.dot, alignment=Qt.AlignmentFlag.AlignVCenter)
         row.addWidget(title)
         row.addWidget(self.version_pill)
         row.addStretch(1)
+        row.addWidget(license_btn)
         row.addWidget(self.theme_btn)
         h.addLayout(row)
         self.device_label = QLabel("Looking for the board…")
@@ -322,6 +326,25 @@ class MainWindow(QMainWindow):
 
     def _heartbeat(self):
         self.beat = time.monotonic()
+
+    def show_license(self):
+        path = notices_path()
+        text = path.read_text(encoding="utf-8") if path.is_file() else (
+            "See LICENSE, NOTICE, and THIRD_PARTY_NOTICES.md in https://github.com/kylekanderka/knob-hub"
+        )
+        dialog = QDialog(self)
+        dialog.setWindowTitle("License and notices")
+        dialog.resize(640, 480)
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(QLabel("Kyle Kanderka's code is MIT. Other pieces keep their own licenses."))
+        box = QPlainTextEdit()
+        box.setReadOnly(True)
+        box.setPlainText(text)
+        layout.addWidget(box)
+        close = QPushButton("Close")
+        close.clicked.connect(dialog.accept)
+        layout.addWidget(close, alignment=Qt.AlignmentFlag.AlignRight)
+        dialog.exec()
 
     def toggle_theme(self):
         self.dark = not self.dark
@@ -546,6 +569,12 @@ class MainWindow(QMainWindow):
         thread = TaskThread(work)
         thread.setObjectName("factory")
         self._track(thread)
+
+
+def notices_path() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(getattr(sys, "_MEIPASS")) / "THIRD_PARTY_NOTICES.md"
+    return Path(__file__).resolve().parents[2] / "THIRD_PARTY_NOTICES.md"
 
 
 def json_load(path: Path) -> dict:

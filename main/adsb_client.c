@@ -1,5 +1,7 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Kyle Kanderka
+ *
+ * SPDX-License-Identifier: MIT
  *
  * adsb.fi is the default: personal, non-commercial, 1 request/s published limit,
  * no daily cap. This client never polls it faster than every 5 s (default 10 s).

@@ -2,6 +2,9 @@
  * SPDX-FileCopyrightText: 2026 Waveshare
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified by Kyle Kanderka, 2026: SDIO coprocessor start matches the
+ * vendor 03_wifi example, without Bluetooth.
  */
 
 #include <stdbool.h>

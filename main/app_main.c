@@ -1,5 +1,7 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Kyle Kanderka
+ *
+ * SPDX-License-Identifier: MIT
  *
  * Bring-up order follows the vendor examples: board prepare, wireless
  * coprocessor, then the LVGL display. Pins come from the board definition.

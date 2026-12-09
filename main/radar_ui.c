@@ -1,5 +1,7 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Kyle Kanderka
+ *
+ * SPDX-License-Identifier: MIT
  *
  * Screen modes: radar, detail, settings, and the Wi-Fi setup card.
  * Touch is read from the indev. A 1 s press opens settings. Two taps
@@ -311,14 +313,19 @@ static void refresh_settings(void)
         lv_label_set_text(s_about_lbl[0], "Desk Radar " RADAR_VERSION);
         if (cfg.source == RADAR_SRC_ADSBFI) {
             lv_label_set_text(s_about_lbl[1], "Data: adsb.fi");
-            lv_label_set_text(s_about_lbl[2], "https://adsb.fi/");
+            lv_label_set_text(s_about_lbl[2], "https://adsb.fi/\nPersonal, non-commercial");
+            lv_obj_remove_flag(s_about_lbl[1], LV_OBJ_FLAG_HIDDEN);
+            lv_obj_remove_flag(s_about_lbl[2], LV_OBJ_FLAG_HIDDEN);
+        } else if (cfg.source == RADAR_SRC_ADSBLOL) {
+            lv_label_set_text(s_about_lbl[1], "Data: adsb.lol");
+            lv_label_set_text(s_about_lbl[2], "ODbL 1.0\nhttps://adsb.lol/");
             lv_obj_remove_flag(s_about_lbl[1], LV_OBJ_FLAG_HIDDEN);
             lv_obj_remove_flag(s_about_lbl[2], LV_OBJ_FLAG_HIDDEN);
         } else {
-            lv_label_set_text(s_about_lbl[1], cfg.source == RADAR_SRC_ADSBLOL ? "Data: adsb.lol" : "Data: readsb");
-            lv_label_set_text(s_about_lbl[2], "");
+            lv_label_set_text(s_about_lbl[1], "Data: readsb");
+            lv_label_set_text(s_about_lbl[2], "Your local feed");
             lv_obj_remove_flag(s_about_lbl[1], LV_OBJ_FLAG_HIDDEN);
-            lv_obj_add_flag(s_about_lbl[2], LV_OBJ_FLAG_HIDDEN);
+            lv_obj_remove_flag(s_about_lbl[2], LV_OBJ_FLAG_HIDDEN);
         }
         lv_label_set_text(s_about_lbl[3], "Tap to go back");
         return;

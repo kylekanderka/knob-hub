@@ -1,0 +1,23 @@
+desk_radar firmware and Knob Hub
+Copyright 2026 Kyle Kanderka
+
+This product includes software from Waveshare, under the Apache License 2.0,
+taken from the ESP32-P4-Knob-Touch-AMOLED-1.75 examples (knob board and
+wireless coprocessor bring-up). Files under components/knob_board and
+components/knob_wireless keep that copyright. Kyle Kanderka modified them
+in 2026 for this project.
+
+This product includes software from Espressif Systems (Shanghai) CO LTD,
+under the Apache License 2.0. That includes ESP-IDF and esp-extconn.
+components/esp-extconn-idf6/trans_wifi.c is Espressif code. Kyle Kanderka
+modified it in 2026 so the coprocessor is told the access-point BSSID
+before authentication.
+
+The copied Apache-2.0 components did not ship a separate NOTICE file.
+Their copyright and license headers are kept in the source, and the
+Apache License 2.0 text is in licenses/Apache-2.0.txt.
+
+KnobHub.exe also includes other programs under their own licenses,
+including esptool (GPL-2.0-or-later) and Qt via PySide6 (LGPL-3.0).
+The inventory and the license texts are in THIRD_PARTY_NOTICES.md and
+the licenses/ directory.
